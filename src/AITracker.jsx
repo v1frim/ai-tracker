@@ -2692,11 +2692,13 @@ export default function AITracker() {
                                   <div style={{ fontSize: 11, fontWeight: 800, color: "#c8b89a", fontFamily: "'Exo 2',sans-serif", textTransform: "uppercase", letterSpacing: 0.8, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{tr.label}</div>
                                   <div style={{ fontSize: 11, fontWeight: 700, color: `${tr.color}cc`, fontFamily: "'Space Mono',monospace", lineHeight: 1.3 }}>{xpLabel}</div>
                                 </div>
-                                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", flexShrink: 0, minHeight: 42, justifyContent: "flex-start" }}>
-                                  <div style={{ fontSize: 20, fontWeight: 900, color: tr.color, fontFamily: "'Space Mono',monospace", textShadow: `0 0 8px ${tr.color}55`, lineHeight: 1 }}>{count}</div>
-                                  {/* Рядок «год» завжди займає місце — щоб картки без годин (відео) мали ту саму висоту шапки */}
+                                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", flexShrink: 0 }}>
+                                  <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                                    {todayCount > 0 && <span style={{ background: `${tr.color}18`, border: `1px solid ${tr.color}66`, color: tr.color, fontSize: 10, fontWeight: 800, fontFamily: "'Space Mono',monospace", padding: "1px 6px", borderRadius: 10, whiteSpace: "nowrap" }}>+{todayCount}</span>}
+                                    <div style={{ fontSize: 20, fontWeight: 900, color: tr.color, fontFamily: "'Space Mono',monospace", textShadow: `0 0 8px ${tr.color}55`, lineHeight: 1 }}>{count}</div>
+                                  </div>
+                                  {/* Рядок «год» завжди займає місце — щоб усі шапки мали однакову висоту */}
                                   <div style={{ fontSize: 10, fontWeight: 700, color: `${tr.color}aa`, fontFamily: "'Space Mono',monospace", lineHeight: 1.3, marginTop: 2, visibility: tr.unit === "30 хв" ? "visible" : "hidden" }}>{tr.unit === "30 хв" ? `${(count * 0.5) % 1 ? (count * 0.5).toFixed(1) : count * 0.5} год` : "0 год"}</div>
-                                  <span style={{ display: "inline-block", visibility: todayCount > 0 ? "visible" : "hidden", background: `${tr.color}18`, border: `1px solid ${tr.color}66`, color: tr.color, fontSize: 10, fontWeight: 800, fontFamily: "'Space Mono',monospace", padding: "1px 6px", borderRadius: 10, marginTop: 3, whiteSpace: "nowrap" }}>+{todayCount || 0}</span>
                                 </div>
                               </div>
 
