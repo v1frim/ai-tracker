@@ -2694,10 +2694,9 @@ export default function AITracker() {
                                 </div>
                                 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", flexShrink: 0 }}>
                                   <div style={{ fontSize: 20, fontWeight: 900, color: tr.color, fontFamily: "'Space Mono',monospace", textShadow: `0 0 8px ${tr.color}55`, lineHeight: 1 }}>{count}</div>
-                                  {/* Рядок під числом: бейдж «+сьогодні» і (для 30-хв) години. Висота завжди однакова — шапки рівні й компактні */}
+                                  {/* Рядок під числом: бейдж «+сьогодні». Висота завжди однакова — шапки рівні й компактні */}
                                   <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 3, height: 15 }}>
                                     {todayCount > 0 && <span style={{ background: `${tr.color}18`, border: `1px solid ${tr.color}66`, color: tr.color, fontSize: 9, fontWeight: 800, fontFamily: "'Space Mono',monospace", padding: "0 5px", borderRadius: 10, lineHeight: "13px", whiteSpace: "nowrap" }}>+{todayCount}</span>}
-                                    {tr.unit === "30 хв" && <span style={{ fontSize: 10, fontWeight: 700, color: `${tr.color}aa`, fontFamily: "'Space Mono',monospace", lineHeight: 1.3 }}>{(count * 0.5) % 1 ? (count * 0.5).toFixed(1) : count * 0.5} год</span>}
                                   </div>
                                 </div>
                               </div>
@@ -2718,7 +2717,10 @@ export default function AITracker() {
                               >
                                 <span style={{ fontSize: 22, lineHeight: 1 }}>{tr.emoji}</span>
                                 <span style={{ fontSize: 11, fontWeight: 800, fontFamily: "'Exo 2',sans-serif", letterSpacing: 1, textTransform: "uppercase" }}>{tr.label}</span>
-                                <span style={{ fontSize: 10, opacity: 0.6, fontFamily: "'Space Mono',monospace" }}>+ {tr.note ?? "1 шт"}</span>
+                                <span style={{ fontSize: 10, opacity: 0.6, fontFamily: "'Space Mono',monospace" }}>
+                                  {/* Для 30-хв активностей години показуємо тут, а не в шапці — щоб не звужувати назву */}
+                                  {tr.unit === "30 хв" ? `+30хв · ${(count * 0.5) % 1 ? (count * 0.5).toFixed(1) : count * 0.5} год` : `+ ${tr.note ?? "1 шт"}`}
+                                </span>
                               </button>
 
                               {/* − / N / +N row */}
