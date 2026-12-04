@@ -2694,6 +2694,7 @@ export default function AITracker() {
                                 </div>
                                 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", flexShrink: 0, minHeight: 42, justifyContent: "flex-start" }}>
                                   <div style={{ fontSize: 20, fontWeight: 900, color: tr.color, fontFamily: "'Space Mono',monospace", textShadow: `0 0 8px ${tr.color}55`, lineHeight: 1 }}>{count}</div>
+                                  {tr.unit === "30 хв" && <div style={{ fontSize: 10, fontWeight: 700, color: `${tr.color}aa`, fontFamily: "'Space Mono',monospace", lineHeight: 1.3, marginTop: 2 }}>{(count * 0.5) % 1 ? (count * 0.5).toFixed(1) : count * 0.5} год</div>}
                                   <span style={{ display: "inline-block", visibility: todayCount > 0 ? "visible" : "hidden", background: `${tr.color}18`, border: `1px solid ${tr.color}66`, color: tr.color, fontSize: 10, fontWeight: 800, fontFamily: "'Space Mono',monospace", padding: "1px 6px", borderRadius: 10, marginTop: 3, whiteSpace: "nowrap" }}>+{todayCount || 0}</span>
                                 </div>
                               </div>
