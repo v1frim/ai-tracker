@@ -1683,6 +1683,28 @@ export default function AITracker() {
     try { localStorage.setItem("ai_tracker_syntxOct26_v1", "1"); } catch { /* ignore */ }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Одноразова міграція (17.12.2026): Higgsfield і Syntx скасовано → на паузу (історія лишається).
+  // ChatGPT перейшов на тариф $120 + податок = $124/міс, списання 16-го; 16.12 перше списання
+  // було $107.18 (залік залишку старого тарифу) — фіксуємо витрату.
+  const subsDec26Ref = useRef(false);
+  useEffect(() => {
+    if (subsDec26Ref.current) return;
+    subsDec26Ref.current = true;
+    try { if (localStorage.getItem("ai_tracker_subsDec26_v1")) return; } catch { return; }
+    const gpt = subscriptions.find(s => s.name === "ChatGPT" && s.active !== false);
+    setSubscriptions(prev => prev.map(s => {
+      if (s.name === "Higgsfield" || s.name === "Syntx") return { ...s, active: false };
+      if (gpt && s.id === gpt.id) return { ...s, amount: 124, currency: "USD", billingDay: 16, lastBilledYM: "2026-12" };
+      return s;
+    }));
+    if (gpt) {
+      const DATE = "2026-12-16";
+      setExpenseEntries(prev => prev.some(e => e.subId === gpt.id && e.date === DATE) ? prev
+        : [...prev, { id: `exp_${Date.now()}_${gpt.id}`, catId: gpt.catId, amount: 107.18, currency: "USD", date: DATE, note: gpt.name, recurring: true, subId: gpt.id }]);
+    }
+    try { localStorage.setItem("ai_tracker_subsDec26_v1", "1"); } catch { /* ignore */ }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Одноразова міграція: частину активностей Вова залогував у червні, але робив їх
   // раніше. Переносимо в «До» (раніше): зменшуємо датований metricLog на ці кількості,
   // НЕ чіпаючи загальні лічильники → різниця (total − журнал) сама йде в «До» всюди.
